@@ -1,3 +1,10 @@
+The `run_cmd_with_count` function ensures that any numeric prefix given to a keybinding, such as `3<LocalLeader>rs`, `2<LocalLeader>s`, and `5<Leader>cr`, is passed to the corresponding command.
+
+For instance, 2REPLStart aichat is equivalent to `2<Leader>cs`, and `3REPLSendOperator` is equivalent to `3<LocalLeader>s`.
+
+The `partial_cmd_with_count_expr` is required to bind `REPLExec` command that respects the count value.
+
+
 ```lua
 -- The `run_cmd_with_count` function enables a user to execute a command with
 -- count values in keymaps. This is particularly useful for `yarepl.nvim`,
