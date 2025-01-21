@@ -63,8 +63,8 @@ keymap('n', '<Leader>cc', '<CMD>REPLCleanup<CR>', {
     desc = 'Clear aichat REPLs.',
 })
 
--- `<Leader>ce How to current win id in neovim?`: This keymap executes a
--- command in `aichat` with the specified count value.
+-- Example usage: type `<Leader>ce How to get current win id in neovim?` literally:
+-- This keymap executes a command in `aichat` with the specified count value.
 keymap('n', '<Leader>ce', '', {
     callback = partial_cmd_with_count_expr 'REPLExec $aichat ',
     desc = 'Execute command in aichat',
@@ -138,8 +138,8 @@ autocmd('FileType', {
         bufmap(0, 'n', '<LocalLeader>rd', '<CMD>REPLDetachBufferToREPL<CR>', {
             desc = 'Detach current buffer to any REPL',
         })
-        -- `3<LocalLeader>re df.describe()`: This keymap executes the specified
-        -- command in REPL 3.
+        -- Example usage: type `3<LocalLeader>re df.describe()` literally:
+        -- This keymap executes the specified command in REPL 3.
         bufmap(0, 'n', '<LocalLeader>re', '', {
             callback = partial_cmd_with_count_expr 'REPLExec ',
             desc = 'Execute command in REPL',
@@ -149,4 +149,6 @@ autocmd('FileType', {
 })
 ```
 
-The run_cmd_with_count function ensures that any numeric prefix given to a keybinding, such as `3<LocalLeader>rs`, `2<LocalLeader>s`, and `5<Leader>cr`, is passed to the corresponding command. For instance, 2REPLStart aichat is equivalent to `2<Leader>cs`, and 3REPLSendOperator is equivalent to `3<LocalLeader>s`.
+The run_cmd_with_count function ensures that any numeric prefix given to a keybinding, such as `3<LocalLeader>rs`, `2<LocalLeader>s`, and `5<Leader>cr`, is passed to the corresponding command.
+
+For instance, `2REPLStart aichat` is equivalent to `2<Leader>cs`, and `3REPLSendOperator` is equivalent to `3<LocalLeader>s`.
